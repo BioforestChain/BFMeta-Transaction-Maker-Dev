@@ -1,4 +1,5 @@
 import { BFMetaTrMaker } from "@bfmeta/transaction-maker-api";
+import { genesisBlockReader } from "../genesisBlockReader";
 
 (async () => {
     try {
@@ -16,9 +17,9 @@ import { BFMetaTrMaker } from "@bfmeta/transaction-maker-api";
             trustAsset: {
                 trustees: ["cCET2Sxt2LPDhx44wxJ9uhkpviKNrSacvE", "cLrUCNAWPyPH96bqqC3JQXZ3CtsvvXmNj1", "cKySkYVB4MhWhKczSUmY7WhF638hPx6U8N"],
                 numberOfSignFor: 1,
-                sourceChainName: "bfchain",
-                sourceChainMagic: "NCOH8",
-                assetType: "BFT",
+                sourceChainMagic: genesisBlockReader.CHAIN_MAGIC,
+                sourceChainName: genesisBlockReader.CHAIN_NAME,
+                assetType: genesisBlockReader.CHAIN_ASSET_TYPE,
                 amount: "1000",
             },
             trustSenderId: "cLrUCNAWPyPH96bqqC3JQXZ3CtsvvXmNj1",

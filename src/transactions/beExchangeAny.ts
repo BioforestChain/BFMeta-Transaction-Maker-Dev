@@ -1,5 +1,6 @@
 import { PARENT_ASSET_TYPE } from "@bfmeta/transaction-maker-core";
 import { BFMetaTrMaker } from "@bfmeta/transaction-maker-api";
+import { genesisBlockReader } from "../genesisBlockReader";
 
 (async () => {
     try {
@@ -18,14 +19,14 @@ import { BFMetaTrMaker } from "@bfmeta/transaction-maker-api";
             beExchangeAssetPrealnum: "100000",
             exchangeAny: {
                 cipherPublicKeys: [],
-                toExchangeSource: "NCOH8",
-                beExchangeSource: "NCOH8",
-                toExchangeChainName: "bfchain",
-                beExchangeChainName: "bfchain",
+                toExchangeSource: genesisBlockReader.CHAIN_MAGIC,
+                beExchangeSource: genesisBlockReader.CHAIN_MAGIC,
+                toExchangeChainName: genesisBlockReader.CHAIN_NAME,
+                beExchangeChainName: genesisBlockReader.CHAIN_NAME,
                 toExchangeParentAssetType: PARENT_ASSET_TYPE.ENTITY,
                 beExchangeParentAssetType: PARENT_ASSET_TYPE.ASSETS,
                 toExchangeAssetType: "skyrim_dragonborn",
-                beExchangeAssetType: "BFT",
+                beExchangeAssetType: genesisBlockReader.CHAIN_ASSET_TYPE,
                 toExchangeAssetPrealnum: "1",
                 beExchangeAssetPrealnum: "100000",
                 taxInformation: {

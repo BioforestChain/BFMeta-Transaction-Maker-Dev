@@ -15,10 +15,10 @@
         "type": "git",
         "url": "ssh://bnqkl.dev:22/CoreProductCollection/BFChain-Meta/_git/BFMeta-Transaction-Maker-Dev"
     },
-    "author": "BFChain Team",
+    "author": "BFMeta Team",
     "license": "ISC",
     "dependencies": {
-        "@bfmeta/transaction-maker-api": "^1.0.8"
+        "@bfmeta/transaction-maker-api": "^1.0.9"
     },
     "devDependencies": {
         "@types/node": "^14.18.5",

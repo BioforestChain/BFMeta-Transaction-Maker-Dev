@@ -1,4 +1,5 @@
 import { BFMetaTrMaker } from "@bfmeta/transaction-maker-api";
+import { genesisBlockReader } from "../genesisBlockReader";
 
 (async () => {
     try {
@@ -13,7 +14,7 @@ import { BFMetaTrMaker } from "@bfmeta/transaction-maker-api";
                 equity: "8888888888888",
             },
             dappInfo: {
-                newDappid: "BFCHAIN",
+                newDappid: genesisBlockReader.CHAIN_ASSET_TYPE,
                 type: 0,
                 purchanseAsset: "1000",
             },

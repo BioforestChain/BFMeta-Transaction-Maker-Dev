@@ -1,4 +1,5 @@
 import { BFMetaTrMaker } from "@bfmeta/transaction-maker-api";
+import { genesisBlockReader } from "../genesisBlockReader";
 
 (async () => {
     try {
@@ -12,7 +13,7 @@ import { BFMetaTrMaker } from "@bfmeta/transaction-maker-api";
                 txCount: 0,
                 equity: "8888888888888",
             },
-            name: "hylq.bfchain",
+            name: `hylq.${genesisBlockReader.CHAIN_NAME}`,
         };
 
         const bfmetaTrMaker = new BFMetaTrMaker();

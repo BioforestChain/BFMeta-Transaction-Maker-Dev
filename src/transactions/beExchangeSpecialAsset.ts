@@ -1,4 +1,5 @@
 import { BFMetaTrMaker } from "@bfmeta/transaction-maker-api";
+import { genesisBlockReader } from "../genesisBlockReader";
 
 (async () => {
     try {
@@ -16,12 +17,12 @@ import { BFMetaTrMaker } from "@bfmeta/transaction-maker-api";
                 "76a1353627804f450035afb7c2bbf9713252bedd29f41b28ac99da10f1eb4bce5ecdadb7696493207caf0bd6ab3aa816fd05722563ee05597c0c76c8d4b9bd02",
             exchangeSpecialAsset: {
                 cipherPublicKeys: [],
-                toExchangeSource: "NCOH8",
-                beExchangeSource: "NCOH8",
-                toExchangeChainName: "bfchain",
-                beExchangeChainName: "bfchain",
-                toExchangeAsset: "hylq.bfchain",
-                beExchangeAsset: "BFT",
+                toExchangeSource: genesisBlockReader.CHAIN_MAGIC,
+                beExchangeSource: genesisBlockReader.CHAIN_MAGIC,
+                toExchangeChainName: genesisBlockReader.CHAIN_NAME,
+                beExchangeChainName: genesisBlockReader.CHAIN_NAME,
+                toExchangeAsset: `hylq.${genesisBlockReader.CHAIN_NAME}`,
+                beExchangeAsset: genesisBlockReader.CHAIN_ASSET_TYPE,
                 exchangeNumber: "66666",
                 exchangeAssetType: 1,
                 exchangeDirection: 0,

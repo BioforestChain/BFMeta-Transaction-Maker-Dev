@@ -1,16 +1,17 @@
 import * as fs from "node:fs";
 import * as path from "node:path";
 import { BFMetaTrMaker } from "@bfmeta/transaction-maker-api";
-import { TRANSACTION_TYPES_BASE } from "../constants";
+import { genesisBlockReader } from "../genesisBlockReader";
+
+const certificateRootPath = path.join(process.cwd(), "/certificates/registerChains");
 
 (async () => {
     try {
-        const genesisBlockPath = path.join(process.cwd(), "/genesisInfos/bfmtest-genesisBlock-testnet.json");
-        if (!fs.existsSync(genesisBlockPath)) {
-            throw new Error("创世块不存在");
+        if (!fs.existsSync(certificateRootPath)) {
+            fs.mkdirSync(certificateRootPath, { recursive: true });
         }
-        const genesisBlock: TransactionMakerDev.SimpleGenesisBlockJson = JSON.parse(fs.readFileSync(genesisBlockPath, "utf-8"));
-        const transactionInBlocks = genesisBlock.transactionInfo.transactionInBlocks;
+
+        const genesisBlock = genesisBlockReader.genesiBlock;
         const { signature, asset } = genesisBlock;
         const { genesisAsset } = asset;
         const argv: TransactionMaker.Common.GenerateRegisterChainCertificateParams = {
@@ -28,22 +29,23 @@ import { TRANSACTION_TYPES_BASE } from "../constants";
                 blockPerRound: genesisAsset.blockPerRound,
                 delegates: genesisAsset.delegates,
                 forgeInterval: genesisAsset.forgeInterval,
-                genesisDelegates: transactionInBlocks
-                    .filter((tib) => tib.transaction.type.includes(TRANSACTION_TYPES_BASE.DELEGATE))
-                    .map((tib) => {
-                        return {
-                            address: tib.transaction.senderId,
-                            publicKey: tib.transaction.senderPublicKey,
-                        };
-                    }),
+                genesisDelegates: genesisBlockReader.GENESIS_DELEGATES,
             },
         };
 
         const bfmetaTrMaker = new BFMetaTrMaker();
 
         const result = await bfmetaTrMaker.common.generateRegisterChainCertificate(argv);
-
-        console.log(result);
+        if (result.success) {
+            const savePath = path.join(
+                certificateRootPath,
+                `${genesisBlockReader.CHAIN_MAGIC.toLowerCase()}-${genesisBlockReader.CHAIN_NAME.toLowerCase()}-${genesisBlockReader.CHAIN_ASSET_TYPE.toLowerCase()}.json`
+            );
+            fs.writeFileSync(savePath, JSON.stringify(result.result, null, 4));
+            console.log(`生成注册链凭证完成，前往 ${savePath} 获取`);
+        } else {
+            console.log(result);
+        }
     } catch (e: any) {
         console.log(e);
     }

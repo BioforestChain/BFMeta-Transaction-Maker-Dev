@@ -1,5 +1,6 @@
 import { GIFT_DISTRIBUTION_RULE } from "@bfmeta/transaction-maker-core";
 import { BFMetaTrMaker } from "@bfmeta/transaction-maker-api";
+import { genesisBlockReader } from "../genesisBlockReader";
 
 (async () => {
     try {
@@ -17,8 +18,8 @@ import { BFMetaTrMaker } from "@bfmeta/transaction-maker-api";
                 "1fa67277c19aaaa3317bbac44167d3671167e92d19b2d1a7ca2b2d364ccb75ad26cf5adbf3e33cc4c9ab58cf21dabc6e266c7a036cd94881164e883554c8520b",
             giftAsset: {
                 cipherPublicKeys: [],
-                sourceChainMagic: "NCOH8",
-                sourceChainName: "bfchain",
+                sourceChainMagic: genesisBlockReader.CHAIN_MAGIC,
+                sourceChainName: genesisBlockReader.CHAIN_NAME,
                 assetType: "HYLQ",
                 amount: "9",
                 totalGrabableTimes: 10,

@@ -1,4 +1,5 @@
 import { BFMetaTrMaker } from "@bfmeta/transaction-maker-api";
+import { genesisBlockReader } from "../genesisBlockReader";
 
 (async () => {
     try {
@@ -16,7 +17,7 @@ import { BFMetaTrMaker } from "@bfmeta/transaction-maker-api";
                 equity: "8888888888888",
             },
             assetInfo: {
-                assetType: "BFT",
+                assetType: genesisBlockReader.CHAIN_ASSET_TYPE,
                 amount: "10000",
             },
             recipientId: "cCET2Sxt2LPDhx44wxJ9uhkpviKNrSacvE",

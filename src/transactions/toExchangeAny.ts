@@ -1,5 +1,6 @@
 import { PARENT_ASSET_TYPE } from "@bfmeta/transaction-maker-core";
 import { BFMetaTrMaker } from "@bfmeta/transaction-maker-api";
+import { genesisBlockReader } from "../genesisBlockReader";
 
 (async () => {
     try {
@@ -19,7 +20,7 @@ import { BFMetaTrMaker } from "@bfmeta/transaction-maker-api";
             },
             beExchangeInfo: {
                 beExchangeParentAssetType: PARENT_ASSET_TYPE.ASSETS,
-                beExchangeAssetType: "BFT",
+                beExchangeAssetType: genesisBlockReader.CHAIN_ASSET_TYPE,
                 beExchangeAssetPrealnum: "100000",
             },
             taxInformation: {

@@ -1,5 +1,6 @@
 import { PARENT_ASSET_TYPE } from "@bfmeta/transaction-maker-core";
 import { BFMetaTrMaker } from "@bfmeta/transaction-maker-api";
+import { genesisBlockReader } from "../genesisBlockReader";
 
 (async () => {
     try {
@@ -24,7 +25,7 @@ import { BFMetaTrMaker } from "@bfmeta/transaction-maker-api";
                 },
                 {
                     toExchangeParentAssetType: PARENT_ASSET_TYPE.ASSETS,
-                    toExchangeAssetType: "BFT",
+                    toExchangeAssetType: genesisBlockReader.CHAIN_ASSET_TYPE,
                     toExchangeAssetPrealnum: "100000",
                     assetExchangeWeightRatio: {
                         toExchangeAssetWeight: "1000",
@@ -34,7 +35,7 @@ import { BFMetaTrMaker } from "@bfmeta/transaction-maker-api";
             ],
             beExchangeInfo: {
                 beExchangeParentAssetType: PARENT_ASSET_TYPE.ASSETS,
-                beExchangeAssetType: "BFT",
+                beExchangeAssetType: genesisBlockReader.CHAIN_ASSET_TYPE,
                 beExchangeAssetPrealnum: "100000",
             },
         };
