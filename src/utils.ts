@@ -18,13 +18,13 @@ export class Utils {
         return { hash, size: stat.size };
     }
 
-    async getMigrateAssetCertificate() {
-        const rootPath = path.join(certificateRootPath, "migrateAssets");
+    async getCertificate<T>(saveDir: string) {
+        const rootPath = path.join(certificateRootPath, saveDir);
         const certificates = fs.readdirSync(rootPath);
         if (certificates.length === 0) {
-            throw new Error(`跨链凭证不存在 ${rootPath}`);
+            throw new Error(`凭证不存在 ${rootPath}`);
         }
-        console.log(`请选择要迁入的凭证:`);
+        console.log(`请选择凭证:`);
         for (let i = 0; i < certificates.length; i++) {
             console.log(`${i}: ${certificates[i]}`);
         }
@@ -53,50 +53,7 @@ export class Utils {
             index = inputIndex;
             break;
         }
-
-        const migrateCertificate: TransactionMaker.MigrateCertificateJSON = JSON.parse(fs.readFileSync(path.join(rootPath, certificates[index]), "utf-8"));
-        return migrateCertificate;
-    }
-
-    async getRegisterChainCertificate() {
-        const rootPath = path.join(certificateRootPath, "registerChains");
-        const certificates = fs.readdirSync(rootPath);
-        if (certificates.length === 0) {
-            throw new Error(`注册凭证不存在 ${rootPath}`);
-        }
-        console.log(`请选择要注册的链的凭证:`);
-        for (let i = 0; i < certificates.length; i++) {
-            console.log(`${i}: ${certificates[i]}`);
-        }
-        const getCertificateIndex = () => {
-            return new Promise((resolve, reject) => {
-                const rl = readline.createInterface({
-                    input: process.stdin,
-                    output: process.stdout,
-                    crlfDelay: Infinity,
-                });
-                rl.question("请输入凭证的序号: ", (answer) => {
-                    rl.close();
-                    return resolve(answer);
-                });
-            });
-        };
-        let index = 0;
-        while (true) {
-            const inputIndex = Number(await getCertificateIndex());
-            if (Number.isNaN(inputIndex)) {
-                continue;
-            }
-            if (inputIndex >= certificates.length) {
-                continue;
-            }
-            index = inputIndex;
-            break;
-        }
-
-        const migrateCertificate: TransactionMaker.RegisterChainCertificateJSON = JSON.parse(
-            fs.readFileSync(path.join(rootPath, certificates[index]), "utf-8")
-        );
+        const migrateCertificate: T = JSON.parse(fs.readFileSync(path.join(rootPath, certificates[index]), "utf-8"));
         return migrateCertificate;
     }
 }

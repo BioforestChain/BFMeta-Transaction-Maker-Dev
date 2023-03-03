@@ -1,5 +1,5 @@
 import { BFMetaTrMaker } from "@bfmeta/transaction-maker-api";
-import { TO_CHAIN_INFO } from "../constants";
+import { CERTIFICATE_SAVE_DIR, TO_CHAIN_INFO } from "../constants";
 import { utils } from "../utils";
 
 (async () => {
@@ -9,7 +9,7 @@ import { utils } from "../utils";
             "nose install correct solar side latin focus churn mask nominee differ mosquito claw awake glass rare pond clump draw rent fiction muscle razor bacon";
         const result = await bfmetaTrMaker.migrateCertificate.toAuthSignatureMigrateCertificate({
             authSecret: genesisSecret,
-            migrateCertificate: await utils.getMigrateAssetCertificate(),
+            migrateCertificate: await utils.getCertificate(CERTIFICATE_SAVE_DIR.MIGRATEASSETS),
         });
 
         if (!result.success) {

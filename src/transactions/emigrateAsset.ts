@@ -1,5 +1,5 @@
 import { BFMetaTrMaker } from "@bfmeta/transaction-maker-api";
-import { TO_CHAIN_INFO } from "../constants";
+import { CERTIFICATE_SAVE_DIR, TO_CHAIN_INFO } from "../constants";
 import { utils } from "../utils";
 
 (async () => {
@@ -16,7 +16,7 @@ import { utils } from "../utils";
                 equity: "8888888888888",
             },
             recipientId: "cLrUCNAWPyPH96bqqC3JQXZ3CtsvvXmNj1",
-            migrateCertificate: await utils.getMigrateAssetCertificate(),
+            migrateCertificate: await utils.getCertificate(CERTIFICATE_SAVE_DIR.MIGRATEASSETS),
         };
 
         const bfmetaTrMaker = new BFMetaTrMaker();

@@ -1,3 +1,8 @@
+export const enum CERTIFICATE_SAVE_DIR {
+    MIGRATEASSETS = "migrateAssets",
+    REGISTERCHAINS = "registerChains",
+}
+
 export const TO_CHAIN_INFO: TransactionMaker.CrossChain.ChainBaseInfo = {
     chainName: "ccchain",
     magic: "VFPFI",

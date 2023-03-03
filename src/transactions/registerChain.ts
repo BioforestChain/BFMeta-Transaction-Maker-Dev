@@ -1,4 +1,5 @@
 import { BFMetaTrMaker } from "@bfmeta/transaction-maker-api";
+import { CERTIFICATE_SAVE_DIR } from "../constants";
 import { utils } from "../utils";
 
 (async () => {
@@ -14,7 +15,7 @@ import { utils } from "../utils";
                 txCount: 0,
                 equity: "8888888888888",
             },
-            registerCertificate: await utils.getRegisterChainCertificate(),
+            registerCertificate: await utils.getCertificate(CERTIFICATE_SAVE_DIR.REGISTERCHAINS),
         };
 
         const result = await bfmetaTrMaker.transaction.generateRegisterChain(argv);
