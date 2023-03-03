@@ -1,0 +1,27 @@
+{
+    "name": "@bfmeta/transaction-maker-dev",
+    "private": true,
+    "version": "0.0.0",
+    "description": "transaction-maker-dev for the third party",
+    "scripts": {
+        "lsts": "node ./scripts/listAllFile.js",
+        "clear": "node ./scripts/rmBuild.js",
+        "dev": "tsc --build -w",
+        "dev:all": "tsc --build ./tsconfig.json -w",
+        "build": "tsc --build ./tsconfig.json",
+        "rebuild": "yarn clear && yarn build"
+    },
+    "repository": {
+        "type": "git",
+        "url": "ssh://bnqkl.dev:22/CoreProductCollection/BFChain-Meta/_git/BFMeta-Transaction-Maker-Dev"
+    },
+    "author": "BFChain Team",
+    "license": "ISC",
+    "dependencies": {
+        "@bfmeta/transaction-maker-api": "^1.0.8"
+    },
+    "devDependencies": {
+        "@types/node": "^14.18.5",
+        "tslib": "^2.2.0"
+    }
+}
