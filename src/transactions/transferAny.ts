@@ -20,7 +20,15 @@ import { utils } from "../utils";
             ip: ipInfo.nodeIp,
         });
 
-        const blobInfo = utils.getSha256BlobInfo("/assets/sodium.node");
+        const result = await bfmetaTrMaker.common.maybeHeight({
+            ip: ipInfo.nodeIp,
+        });
+
+        if (!result.success) {
+            throw result;
+        }
+
+        const blobInfo = utils.getSha256BlobInfo("/assets/VSCodeUserSetup-x64-1.74.3.exe");
         const seedResult = await bfmetaTrMaker.common.generateBlobSeed(blobInfo);
 
         if (!seedResult.success) {
@@ -35,7 +43,7 @@ import { utils } from "../utils";
             //     secondSecret: "i am the future",
             // },
             fee: "20000000",
-            applyBlockHeight: 1,
+            applyBlockHeight: result.result,
             remark: {
                 message: "create transferAsset",
                 blobSeed: seedResult.result,
@@ -68,8 +76,8 @@ import { utils } from "../utils";
         //     console.log(result);
         // }
 
-        const result = await bfmetaTrMaker.transaction.sendTransferAny(argv, ipInfo);
-        console.log(result);
+        const result1 = await bfmetaTrMaker.transaction.sendTransferAny(argv, ipInfo);
+        console.log(result1);
     } catch (e: any) {
         console.log(e);
     }

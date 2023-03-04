@@ -18,17 +18,17 @@ import { genesisBlockReader } from "../genesisBlockReader";
             },
             assetInfo: {
                 assetType: genesisBlockReader.CHAIN_ASSET_TYPE,
-                amount: "10000",
+                amount: "100",
             },
             recipientId: "cCET2Sxt2LPDhx44wxJ9uhkpviKNrSacvE",
         };
 
         const bfmetaTrMaker = new BFMetaTrMaker();
 
-        const result = await bfmetaTrMaker.transaction.generateTransferAsset(argv);
+        const result = await bfmetaTrMaker.transaction.sendTransferAsset(argv);
 
         if (result.success) {
-            console.log(result.result.asset.transferAsset);
+            console.log(result.result);
         }
         // console.log(result);
     } catch (e: any) {
