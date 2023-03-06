@@ -25,12 +25,13 @@ import { genesisBlockReader } from "../genesisBlockReader";
 
         const bfmetaTrMaker = new BFMetaTrMaker();
 
-        const result = await bfmetaTrMaker.transaction.sendTransferAsset(argv);
+        const result = await bfmetaTrMaker.transaction.generateTransferAsset(argv);
 
         if (result.success) {
             console.log(result.result);
+        } else {
+            console.log(result);
         }
-        // console.log(result);
     } catch (e: any) {
         console.log(e);
     }
