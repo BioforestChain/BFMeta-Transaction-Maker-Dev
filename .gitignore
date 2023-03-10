@@ -8,3 +8,4 @@ build
 assets
 blobs*
 certificates
+logs
