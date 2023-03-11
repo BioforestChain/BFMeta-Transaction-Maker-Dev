@@ -20,6 +20,9 @@ export class Utils {
 
     async getCertificate<T>(saveDir: string) {
         const rootPath = path.join(certificateRootPath, saveDir);
+        if (!fs.existsSync(rootPath)) {
+            fs.mkdirSync(rootPath, { recursive: true });
+        }
         const certificates = fs.readdirSync(rootPath);
         if (certificates.length === 0) {
             throw new Error(`凭证不存在 ${rootPath}`);
