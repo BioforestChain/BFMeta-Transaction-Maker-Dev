@@ -7,15 +7,28 @@ const blobsTempsRootPath = path.join(process.cwd(), "blobs_temps");
 const certificateRootPath = path.join(process.cwd(), "/certificates");
 
 export class Utils {
-    getSha256BlobInfo(filePath: string) {
+    getSha256BlobInfo(filePath: string, minusOrPlusSize = 0) {
         const sourcePath = path.join(process.cwd(), filePath);
         if (!fs.existsSync(blobsTempsRootPath)) {
             fs.mkdirSync(blobsTempsRootPath, { recursive: true });
         }
         const stat = fs.statSync(sourcePath);
-        const hash = crypto.createHash("sha256").update(fs.readFileSync(sourcePath)).digest().toString("hex");
-        fs.copyFileSync(sourcePath, path.join(blobsTempsRootPath, hash));
-        return { hash, size: stat.size };
+        if (minusOrPlusSize === 0) {
+            const hash = crypto.createHash("sha256").update(fs.readFileSync(sourcePath)).digest().toString("hex");
+            fs.copyFileSync(sourcePath, path.join(blobsTempsRootPath, hash));
+            return { hash, size: stat.size };
+        } else {
+            const size = stat.size + minusOrPlusSize;
+            if (size < 0) {
+                throw new Error(`${filePath} minusOrPlusSize ${minusOrPlusSize} 太大`);
+            }
+            const fd = fs.openSync(sourcePath, "r+");
+            const buffer = Buffer.alloc(size);
+            const readBytes = fs.readSync(fd, buffer, 0, size, 0);
+            const hash = crypto.createHash("sha256").update(buffer.slice(0, readBytes)).digest().toString("hex");
+            fs.writeFileSync(path.join(blobsTempsRootPath, hash), buffer.slice(0, readBytes));
+            return { hash, size };
+        }
     }
 
     async getCertificate<T>(saveDir: string) {
