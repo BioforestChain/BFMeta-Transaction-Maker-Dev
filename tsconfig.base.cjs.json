@@ -10,7 +10,6 @@
         "sourceMap": true,
         "noEmitOnError": true,
         "removeComments": true,
-        "importsNotUsedAsValues": "error",
         "importHelpers": true,
         "strict": true,
         "strictBindCallApply": true,
