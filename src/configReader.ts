@@ -16,6 +16,10 @@ export class ConfigReader {
     get GENESIS_BLOCK_PATH() {
         return this.__config.genesisInfoConfig.genesisBlockPath;
     }
+
+    get config() {
+        return this.__config;
+    }
 }
 
 export const configReader = new ConfigReader();

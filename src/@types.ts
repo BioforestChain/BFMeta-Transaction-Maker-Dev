@@ -1,4 +1,15 @@
 declare namespace TransactionMakerDev {
+    type AccountInfo = {
+        secret: string;
+        address: string;
+        publicKey: string;
+    };
+
+    type AccountInfos = {
+        genesisAccount: AccountInfo;
+        delegates: AccountInfo[];
+    };
+
     type SimpleGenesisBlockJson = {
         signature: string;
         asset: {

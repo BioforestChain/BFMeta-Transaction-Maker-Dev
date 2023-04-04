@@ -42,7 +42,7 @@ import { utils } from "../utils";
             //     useOld: false,
             //     secondSecret: "i am the future",
             // },
-            fee: "20000000",
+            fee: "300000000",
             applyBlockHeight: result.result,
             remark: {
                 message: "create transferAsset",

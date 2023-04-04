@@ -22,7 +22,7 @@
     "//chainNodeIps": "可用的链节点 ip",
     "chainNodeIps": ["127.0.0.1"],
     "//broadcastTimeout": "广播超时时间，默认 30000",
-    "broadcastTimeout": 30000,
+    "broadcastTimeout": 3000000,
     "//genesisInfoConfig": "创世块信息",
     "genesisInfoConfig": {
         "//genesisBlockPath": "创世块路径",
