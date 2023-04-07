@@ -28,7 +28,7 @@ import { utils } from "../utils";
             throw result;
         }
 
-        const blobInfo = utils.getSha256BlobInfo("/assets/VSCodeUserSetup-x64-1.74.3.exe");
+        const blobInfo = utils.getSha256BlobInfo("/assets/sh.log");
         const seedResult = await bfmetaTrMaker.common.generateBlobSeed(blobInfo);
 
         if (!seedResult.success) {

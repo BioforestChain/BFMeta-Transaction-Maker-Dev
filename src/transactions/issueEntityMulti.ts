@@ -1,10 +1,29 @@
 import { BFMetaTrMaker } from "@bfmeta/transaction-maker-api";
+import { utils } from "../utils";
 
 (async () => {
     try {
+        const bfmetaTrMaker = new BFMetaTrMaker();
+
+        const result = await bfmetaTrMaker.common.maybeHeight({
+            // ip: ipInfo.nodeIp,
+        });
+
+        if (!result.success) {
+            throw result;
+        }
+
+        const blobInfo = utils.getSha256BlobInfo("/assets/sh.log");
+        const seedResult = await bfmetaTrMaker.common.generateBlobSeed(blobInfo);
+
+        if (!seedResult.success) {
+            console.log(seedResult);
+            return;
+        }
+
         const argv: TransactionMaker.Transaction.IssueEntityMultiTransactionParams = {
             secret: "upgrade jump sugar congress glare expect other firm morning donate motor pride minute frame amount chimney wood gallery twelve barely dose blame convince enhance",
-            fee: "1000",
+            fee: "1000000",
             applyBlockHeight: 10,
             remark: { message: "create issueEntity" },
             recipientId: "cLrUCNAWPyPH96bqqC3JQXZ3CtsvvXmNj1",
@@ -32,11 +51,9 @@ import { BFMetaTrMaker } from "@bfmeta/transaction-maker-api";
             },
         };
 
-        const bfmetaTrMaker = new BFMetaTrMaker();
+        const result1 = await bfmetaTrMaker.transaction.sendIssueEntityMulti(argv);
 
-        const result = await bfmetaTrMaker.transaction.generateIssueEntityMulti(argv);
-
-        console.log(result);
+        console.log(result1);
     } catch (e: any) {
         console.log(e);
     }

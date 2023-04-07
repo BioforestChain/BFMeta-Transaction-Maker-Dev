@@ -15,6 +15,7 @@
         "common/generateRegisterChainCertificate.ts",
         "common/isAddress.ts",
         "common/isPublicKey.ts",
+        "common/transactionMakerInfo.ts",
         "configReader.ts",
         "constants.ts",
         "genesisBlockReader.ts",
