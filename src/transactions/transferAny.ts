@@ -45,7 +45,7 @@ import { utils } from "../utils";
             fee: "300000000",
             applyBlockHeight: result.result,
             remark: {
-                message: "create transferAsset",
+                message: "create transferAny",
                 blobSeed: seedResult.result,
             },
             accountLastRoundInfo: {

@@ -16,6 +16,7 @@
         "strictNullChecks": true,
         "skipLibCheck": true,
         "moduleResolution": "node",
+        "resolveJsonModule": true,
         "esModuleInterop": true,
         "newLine": "lf",
         "experimentalDecorators": true,
