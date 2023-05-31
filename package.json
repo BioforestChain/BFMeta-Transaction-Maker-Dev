@@ -18,9 +18,13 @@
     "author": "BFMeta Team",
     "license": "ISC",
     "dependencies": {
-        "@bfmeta/transaction-maker-api": "^1.0.25"
+        "@bfmeta/transaction-maker-api": "^1.0.30",
+        "hotscript": "^1.0.12",
+        "inquirer": "^8.2.5",
+        "socket.io-client": "^4.6.1"
     },
     "devDependencies": {
+        "@types/inquirer": "^8.2.6",
         "@types/node": "^16.0.0",
         "tslib": "^2.2.0"
     }

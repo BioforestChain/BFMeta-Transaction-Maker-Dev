@@ -1,4 +1,6 @@
 {
+    "//requestProtocol": "请求协议，http 或者 websocket，默认 websocket",
+    "requestProtocol": "websocket",
     "//ips": "交易服务器的 ip，端口",
     "ips": ["127.0.0.1:8888"],
     "//requestTimeout": "请求超时时间，默认 10000",

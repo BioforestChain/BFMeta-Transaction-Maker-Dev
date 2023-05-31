@@ -6,6 +6,7 @@ import { genesisBlockReader } from "../genesisBlockReader";
 import { TO_CHAIN_INFO } from "../constants";
 
 const certificateRootPath = path.join(process.cwd(), "/certificates/migrateAssets");
+import { sleep } from "../constants";
 
 (async () => {
     try {
@@ -30,6 +31,8 @@ const certificateRootPath = path.join(process.cwd(), "/certificates/migrateAsset
         };
 
         const bfmetaTrMaker = new BFMetaTrMaker();
+
+        await sleep(1000);
 
         const result = await bfmetaTrMaker.migrateCertificate.generateMigrateCertificate(argv);
         if (!result.success) {

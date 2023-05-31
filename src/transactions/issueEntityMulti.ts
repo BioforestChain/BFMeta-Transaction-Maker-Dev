@@ -1,9 +1,12 @@
 import { BFMetaTrMaker } from "@bfmeta/transaction-maker-api";
 import { utils } from "../utils";
+import { sleep } from "../constants";
 
 (async () => {
     try {
         const bfmetaTrMaker = new BFMetaTrMaker();
+
+        await sleep(1000);
 
         const result = await bfmetaTrMaker.common.maybeHeight({
             // ip: ipInfo.nodeIp,

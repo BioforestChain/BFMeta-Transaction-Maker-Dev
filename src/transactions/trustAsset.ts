@@ -1,5 +1,6 @@
 import { BFMetaTrMaker } from "@bfmeta/transaction-maker-api";
 import { genesisBlockReader } from "../genesisBlockReader";
+import { sleep } from "../constants";
 
 (async () => {
     try {
@@ -22,6 +23,8 @@ import { genesisBlockReader } from "../genesisBlockReader";
         };
 
         const bfmetaTrMaker = new BFMetaTrMaker();
+
+        await sleep(1000);
 
         const result = await bfmetaTrMaker.transaction.generateTrustAsset(argv);
 

@@ -1,6 +1,7 @@
 import { BFMetaTrMaker } from "@bfmeta/transaction-maker-api";
 import { CERTIFICATE_SAVE_DIR, TO_CHAIN_INFO } from "../constants";
 import { utils } from "../utils";
+import { sleep } from "../constants";
 
 (async () => {
     try {
@@ -20,6 +21,8 @@ import { utils } from "../utils";
         };
 
         const bfmetaTrMaker = new BFMetaTrMaker();
+
+        await sleep(1000);
 
         const result = await bfmetaTrMaker.transaction.generateEmigrateAsset(argv);
 

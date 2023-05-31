@@ -1,8 +1,11 @@
 import { BFMetaTrMaker } from "@bfmeta/transaction-maker-api";
+import { sleep } from "../constants";
 
 (async () => {
     try {
         const bfmetaTrMaker = new BFMetaTrMaker();
+
+        await sleep(1000);
 
         const k1 = await bfmetaTrMaker.common.generateKeypair({ secret: "qqq" });
         const k2 = await bfmetaTrMaker.common.generateKeypair({ secret: "www" });
