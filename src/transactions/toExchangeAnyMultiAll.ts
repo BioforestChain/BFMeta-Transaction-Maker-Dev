@@ -2,6 +2,7 @@ import { PARENT_ASSET_TYPE } from "@bfmeta/transaction-maker-core";
 import { BFMetaTrMaker } from "@bfmeta/transaction-maker-api";
 import { genesisBlockReader } from "../genesisBlockReader";
 import { secretReader } from "../secretReader";
+import { sleep } from "../constants";
 
 (async () => {
     try {
@@ -64,6 +65,8 @@ import { secretReader } from "../secretReader";
         }
 
         const bfmetaTrMaker = new BFMetaTrMaker();
+
+        await sleep(1000);
 
         const result1 = await bfmetaTrMaker.common.maybeHeight({});
 

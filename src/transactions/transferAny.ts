@@ -1,6 +1,7 @@
 import { PARENT_ASSET_TYPE } from "@bfmeta/transaction-maker-core";
 import { BFMetaTrMaker } from "@bfmeta/transaction-maker-api";
 import { utils } from "../utils";
+import { sleep } from "../constants";
 
 (async () => {
     try {
@@ -15,6 +16,8 @@ import { utils } from "../utils";
         };
 
         const bfmetaTrMaker = new BFMetaTrMaker();
+
+        await sleep(1000);
 
         await bfmetaTrMaker.common.timeCorrecting({
             ip: ipInfo.nodeIp,

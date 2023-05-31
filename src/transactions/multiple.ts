@@ -1,9 +1,12 @@
 import { PARENT_ASSET_TYPE, GIFT_DISTRIBUTION_RULE } from "@bfmeta/transaction-maker-core";
 import { BFMetaTrMaker } from "@bfmeta/transaction-maker-api";
+import { sleep } from "../constants";
 
 (async () => {
     try {
         const bfmetaTrMaker = new BFMetaTrMaker();
+
+        await sleep(1000);
         await bfmetaTrMaker.common.timeCorrecting();
         const r1 = await bfmetaTrMaker.common.maybeHeight();
         if (r1.success === false) {

@@ -4,6 +4,7 @@ import { BFMetaTrMaker } from "@bfmeta/transaction-maker-api";
 import { genesisBlockReader } from "../genesisBlockReader";
 
 const certificateRootPath = path.join(process.cwd(), "/certificates/registerChains");
+import { sleep } from "../constants";
 
 (async () => {
     try {
@@ -34,6 +35,8 @@ const certificateRootPath = path.join(process.cwd(), "/certificates/registerChai
         };
 
         const bfmetaTrMaker = new BFMetaTrMaker();
+
+        await sleep(1000);
 
         const result = await bfmetaTrMaker.common.generateRegisterChainCertificate(argv);
         if (result.success) {

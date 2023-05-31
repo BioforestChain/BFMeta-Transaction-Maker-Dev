@@ -1,10 +1,13 @@
 import { BFMetaTrMaker } from "@bfmeta/transaction-maker-api";
 import { CERTIFICATE_SAVE_DIR, TO_CHAIN_INFO } from "../constants";
 import { utils } from "../utils";
+import { sleep } from "../constants";
 
 (async () => {
     try {
         const bfmetaTrMaker = new BFMetaTrMaker();
+
+        await sleep(1000);
         const genesisSecret =
             "nose install correct solar side latin focus churn mask nominee differ mosquito claw awake glass rare pond clump draw rent fiction muscle razor bacon";
         const result = await bfmetaTrMaker.migrateCertificate.toAuthSignatureMigrateCertificate({

@@ -8,10 +8,13 @@ const templateSavePath = path.join(process.cwd(), "templates");
 if (!fs.existsSync(templateSavePath)) {
     fs.mkdirSync(templateSavePath, { recursive: true });
 }
+import { sleep } from "../constants";
 
 (async () => {
     try {
         const bfmetaTrMaker = new BFMetaTrMaker();
+
+        await sleep(1000);
         const r1 = await bfmetaTrMaker.common.maybeHeight();
         if (r1.success === false) {
             throw r1;

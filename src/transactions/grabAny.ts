@@ -1,6 +1,7 @@
 import { PARENT_ASSET_TYPE } from "@bfmeta/transaction-maker-core";
 import { BFMetaTrMaker } from "@bfmeta/transaction-maker-api";
 import { genesisBlockReader } from "../genesisBlockReader";
+import { sleep } from "../constants";
 
 (async () => {
     try {
@@ -33,6 +34,8 @@ import { genesisBlockReader } from "../genesisBlockReader";
         };
 
         const bfmetaTrMaker = new BFMetaTrMaker();
+
+        await sleep(1000);
 
         const result = await bfmetaTrMaker.transaction.generateGrabAny(argv);
 
