@@ -20,8 +20,7 @@
     "dependencies": {
         "@bfmeta/transaction-maker-api": "^1.0.31",
         "hotscript": "^1.0.12",
-        "inquirer": "^8.2.5",
-        "socket.io-client": "^4.6.1"
+        "inquirer": "^8.2.5"
     },
     "devDependencies": {
         "@types/inquirer": "^8.2.6",
