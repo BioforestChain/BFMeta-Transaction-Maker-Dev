@@ -18,7 +18,7 @@
     "author": "BFMeta Team",
     "license": "ISC",
     "dependencies": {
-        "@bfmeta/transaction-maker-api": "^1.0.31",
+        "@bfmeta/transaction-maker-api": "^1.0.34",
         "hotscript": "^1.0.12",
         "inquirer": "^8.2.5"
     },
