@@ -32,7 +32,7 @@
         "transactions/dapp.ts",
         "transactions/dappPurchasing.ts",
         "transactions/delegate.ts",
-        "transactions/destoryEntity.ts",
+        "transactions/destroyEntity.ts",
         "transactions/emigrateAsset.ts",
         "transactions/giftAny.ts",
         "transactions/giftAsset.ts",

@@ -3,11 +3,11 @@ import { sleep } from "../constants";
 
 (async () => {
     try {
-        const argv: TransactionMaker.Transaction.DestoryEntityTransactionParams = {
+        const argv: TransactionMaker.Transaction.DestroyEntityTransactionParams = {
             secret: "boost scorpion peanut output undo useful trash burden custom party click offer leisure magnet obscure drop gather blind predict walk since strike thumb minimum",
             fee: "1000",
             applyBlockHeight: 10,
-            remark: { message: "create destoryEntity" },
+            remark: { message: "create destroyEntity" },
             recipientId: "cLrUCNAWPyPH96bqqC3JQXZ3CtsvvXmNj1",
             accountLastRoundInfo: {
                 txCount: 0,
@@ -32,7 +32,7 @@ import { sleep } from "../constants";
 
         await sleep(1000);
 
-        const result = await bfmetaTrMaker.transaction.generateDestoryEntity(argv);
+        const result = await bfmetaTrMaker.transaction.generateDestroyEntity(argv);
 
         console.log(result);
     } catch (e: any) {
