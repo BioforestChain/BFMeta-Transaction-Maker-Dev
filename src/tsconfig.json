@@ -21,6 +21,7 @@
         "genesisBlockReader.ts",
         "index.ts",
         "secretReader.ts",
+        "signUtils.ts",
         "templates/transfer-any-0.ts",
         "transactions/acceptVote.ts",
         "transactions/beExchangeAny.ts",
