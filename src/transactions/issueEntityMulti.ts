@@ -8,7 +8,7 @@ import { sleep } from "../constants";
 
         await sleep(1000);
 
-        const result = await bfmetaTrMaker.common.maybeHeight({
+        const result = await bfmetaTrMaker.common.maybePeerInfo({
             // ip: ipInfo.nodeIp,
         });
 

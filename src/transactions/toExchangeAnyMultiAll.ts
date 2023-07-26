@@ -68,7 +68,7 @@ import { sleep } from "../constants";
 
         await sleep(1000);
 
-        const result1 = await bfmetaTrMaker.common.maybeHeight({});
+        const result1 = await bfmetaTrMaker.common.maybePeerInfo({});
 
         if (!result1.success) {
             throw result1;
@@ -77,7 +77,7 @@ import { sleep } from "../constants";
         const argv: TransactionMaker.Transaction.ToExchangeAnyMultiAllTransactionParams = {
             secret,
             fee: "200000",
-            applyBlockHeight: result1.result,
+            applyBlockHeight: result1.result.maybeHeight,
             remark: { message: "create toExchangeAnyMultiAll" },
             accountLastRoundInfo: {
                 txCount: 0,

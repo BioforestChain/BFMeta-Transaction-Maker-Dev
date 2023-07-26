@@ -10,7 +10,7 @@ import { sleep } from "../constants";
 
         await bfmetaTrMaker.common.timeCorrecting({});
 
-        const r1 = await bfmetaTrMaker.common.maybeHeight({});
+        const r1 = await bfmetaTrMaker.common.maybePeerInfo({});
         if (r1.success === false) {
             throw r1;
         }

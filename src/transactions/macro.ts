@@ -16,11 +16,11 @@ import { sleep } from "../constants";
 
         await sleep(1000);
         await bfmetaTrMaker.common.timeCorrecting();
-        const r1 = await bfmetaTrMaker.common.maybeHeight();
+        const r1 = await bfmetaTrMaker.common.maybePeerInfo();
         if (r1.success === false) {
             throw r1;
         }
-        const applyBlockHeight = r1.result;
+        const applyBlockHeight = r1.result.maybeHeight;
         const secret =
             "nose install correct solar side latin focus churn mask nominee differ mosquito claw awake glass rare pond clump draw rent fiction muscle razor bacon";
         const tranferArgv: TransactionMaker.Transaction.TransferAnyTransactionParams = {

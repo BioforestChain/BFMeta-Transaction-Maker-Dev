@@ -112,6 +112,7 @@ export class ContractHelper {
             macroId,
             inputs,
             ...argv,
+            transaction: {} as any,
         });
         if (!result.success) {
             throw result.error;
@@ -121,7 +122,7 @@ export class ContractHelper {
 
     async user1() {
         const apis = new BFMetaTrMaker();
-        const r1 = await apis.common.maybeHeight();
+        const r1 = await apis.common.maybePeerInfo();
         if (r1.success === false) {
             throw r1;
         }
@@ -132,7 +133,7 @@ export class ContractHelper {
             {
                 secret,
                 fee: "100000",
-                applyBlockHeight: r1.result,
+                applyBlockHeight: r1.result.maybeHeight,
             },
             {
                 sender: MACRO_INPUT_TYPE.ADDRESS,

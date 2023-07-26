@@ -23,7 +23,7 @@ import { sleep } from "../constants";
             ip: ipInfo.nodeIp,
         });
 
-        const result = await bfmetaTrMaker.common.maybeHeight({
+        const result = await bfmetaTrMaker.common.maybePeerInfo({
             ip: ipInfo.nodeIp,
         });
 
@@ -46,7 +46,7 @@ import { sleep } from "../constants";
             //     secondSecret: "i am the future",
             // },
             fee: "300000000",
-            applyBlockHeight: result.result,
+            applyBlockHeight: result.result.maybeHeight,
             remark: {
                 message: "create transferAny",
                 blobSeed: seedResult.result,
