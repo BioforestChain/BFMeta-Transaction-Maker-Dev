@@ -1,4 +1,5 @@
 # BFMeta-Transaction-Maker-Dev（中文）
+英文版请参见 [README](README.md)。
 
 ## 简介
 面向开发者的 CLI 与辅助工具，用于构建、签名并广播 BFMeta 交易，便于第三方集成与调试。基于 TypeScript，复用 `@bfmeta/transaction-maker-api` 与签名工具，输出与生产一致的交易格式。

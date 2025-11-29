@@ -1,4 +1,5 @@
 # BFMeta-Transaction-Maker-Dev (English)
+For Chinese version please see [README-zh](README-zh.md).
 
 ## Overview
 Developer-focused CLI/helpers to build, sign, and broadcast BFMeta transactions for third-party integration and debugging. TypeScript-based, reusing `@bfmeta/transaction-maker-api` and signing utilities to produce production-grade payloads.
